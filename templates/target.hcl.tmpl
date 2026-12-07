@@ -1,8 +1,5 @@
 target "{{TARGET}}" {
-  inherits = [
-    "docker-metadata-action",
-    "github-metadata-action"
-  ]
+  inherits = [ "docker-metadata-action", "github-metadata-action" ]
   target = "{{TARGET}}"
   platforms = [
 {{PLATFORMS}}
