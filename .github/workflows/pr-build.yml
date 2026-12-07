@@ -11,7 +11,7 @@ concurrency:
 jobs:
 
   prepare:
-    if: !github.event.pull_request.draft
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-slim
     outputs:
       matrix: ${{ steps.generate.outputs.matrix }}
