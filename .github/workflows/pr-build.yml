@@ -26,10 +26,10 @@ jobs:
   s6-overlay:
     needs:
       - prepare
+    if: ${{ needs.prepare.outputs.matrix != '{"include":[]}' }}
     strategy:
       fail-fast: false
-      matrix:
-        include: ${{ fromJson(needs.prepare.outputs.matrix) }}
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     permissions:
       contents: read
       packages: write
