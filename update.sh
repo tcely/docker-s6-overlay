@@ -226,11 +226,14 @@ generate_bakefile() {
 
 	platforms="$(platform_list)"
 	for target in "${bake_targets[@]}"; do
+        if [[ -n "${targets}" ]]; then
+            targets+=$'\n\n'
+        fi
 		targets+="$(render target.hcl.tmpl \
 			TARGET="${target}" \
 			TAG_SUFFIX="${target#s6-overlay}" \
 			VERSION="${version}" \
-			PLATFORMS="${platforms}")"$'\n\n'
+			PLATFORMS="${platforms}")"
 	done
 
 	render docker-bake.hcl.tmpl SCRIPT_NAME="${script_name}" TARGETS="${targets}"
@@ -244,11 +247,17 @@ generate_dockerfile() {
 
 	for arch in "${docker_platforms[@]}"; do
 		stage_add="$(add_line "${version}" "s6-overlay-$(s6_archive "${arch}")")"
-		arch_stages+="$(render stage.tmpl ARCH="${arch}" ADD="${stage_add}")"$'\n\n'
+        if [[ -n "${arch_stages}" ]]; then
+            arch_stages+=$'\n\n'
+        fi
+		arch_stages+="$(render stage.tmpl ARCH="${arch}" ADD="${stage_add}")"
 	done
 
 	for archive in "${symlink_archives[@]}"; do
-		symlink_adds+="$(add_line "${version}" "s6-overlay-symlinks-${archive}")"$'\n'
+        if [[ -n "${symlink_adds}" ]]; then
+            symlink_adds+=$'\n'
+        fi
+		symlink_adds+="$(add_line "${version}" "s6-overlay-symlinks-${archive}")"
 	done
 
 	syslogd_add="$(add_line "${version}" 'syslogd-overlay-noarch')"
